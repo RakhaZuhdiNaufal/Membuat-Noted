@@ -1,50 +1,107 @@
-# Welcome to your Expo app 👋
+# 📝 NOTAS — Aplikasi Catatan & Kalender Interaktif
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+**NOTAS** adalah aplikasi manajemen catatan pribadi dan kalender interaktif modern yang dibangun menggunakan **React Native**, **Expo SDK 54**, dan **Supabase Authentication**. Aplikasi ini mengusung estetika visual bergaya *Sage/Vintage Green* yang nyaman di mata dengan antarmuka pengguna yang bersih dan responsif.
 
-## Get started
+---
 
-1. Install dependencies
+## 🌟 Fitur Utama
 
-   ```bash
-   npm install
-   ```
+- 🔐 **Supabase Authentication**: Sistem pendaftaran akun (*Register*) dan masuk (*Login*) terenkripsi dengan manajemen sesi otomatis (*Persistent Session* via `AsyncStorage`).
+- 📝 **Dashboard Catatan (CRUD)**: Kelola catatan harian kamu dengan mudah — tambah catatan baru, lihat daftar catatan, perbarui (*edit*), dan hapus (*delete*).
+- ⏰ **Widget Waktu & Tanggal Real-Time**: Tampilan jam dan tanggal berbahasa Indonesia yang diperbarui secara langsung di halaman dashboard.
+- 📅 **Kalender Interaktif 2026**: Kalender lengkap tahun 2026 yang dilengkapi dengan daftar **Hari Libur Nasional Indonesia** serta penjelasannya saat tanggal diklik.
+- 🎨 **Desain Elegtis (Vintage Sage Theme)**: Palet warna hijau sage yang lembut dan konsisten di seluruh aplikasi.
+- 📱 **Multi-Platform Support**: Dapat dijalankan di Android, iOS, maupun Web.
 
-2. Start the app
+---
 
-   ```bash
-   npx expo start
-   ```
+## 🛠️ Teknologi yang Digunakan
 
-In the output, you'll find options to open the app in a
+- **Core & Framework**: [React Native](https://reactnative.dev/) (v0.81.5) & [Expo SDK 54](https://expo.dev/)
+- **Routing & Navigasi**: [Expo Router v6](https://docs.expo.dev/router/introduction/) (File-based Routing)
+- **Backend & Auth**: [Supabase](https://supabase.com/) (`@supabase/supabase-js`)
+- **Session Storage**: [`@react-native-async-storage/async-storage`](https://github.com/react-native-async-storage/async-storage)
+- **Icons**: `@expo/vector-icons` (Ionicons)
+- **Language**: TypeScript
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+---
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+## 📁 Struktur Proyek
 
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```text
+Notas/
+├── app/                      # Navigasi & Halaman (Expo Router)
+│   ├── _layout.tsx           # Root Stack Navigator & Guard Autentikasi
+│   ├── index.tsx             # Welcome / Splash Screen
+│   ├── login.tsx             # Halaman Login
+│   ├── register.tsx          # Halaman Register
+│   ├── modal.tsx            # Halaman Modal
+│   └── (tabs)/               # Bottom Tab Menu
+│       ├── _layout.tsx       # Konfigurasi Tab Navigator
+│       ├── dashboard.tsx     # Dashboard Catatan Utama (CRUD)
+│       ├── calendar.tsx      # Kalender Libur Nasional 2026 & Logout
+│       └── explore.tsx       # Halaman Eksplorasi
+├── context/                  # React State Management
+│   └── auth.tsx              # AuthProvider & Custom Hook useAuth()
+├── lib/                      # Helper & Integrasi Eksternal
+│   └── supabase.ts           # Inisialisasi Supabase Client
+├── constants/                # Tema & Skema Warna
+│   └── theme.ts
+├── components/               # Komponen UI Reusable
+│   ├── themed-text.tsx
+│   ├── themed-view.tsx
+│   └── ui/
+├── assets/                   # Gambar, Font & Ilustrasi
+├── .env.example              # Template variabel lingkungan
+└── package.json
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+---
 
-## Learn more
+## 🚀 Cara Menjalankan Proyek
 
-To learn more about developing your project with Expo, look at the following resources:
+### 1. Prasyarat
+Pastikan kamu telah menginstall:
+- [Node.js](https://nodejs.org/) (versi LTS direkomendasikan)
+- [Git](https://git-scm.com/)
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### 2. Kloning Repositori
+```bash
+git clone https://github.com/username/notas.git
+cd notas
+```
 
-## Join the community
+### 3. Instalasi Dependencies
+```bash
+npm install
+```
 
-Join our community of developers creating universal apps.
+### 4. Konfigurasi Environment Variables
+Buat file `.env` di direktori utama proyek (bisa menyalin dari `.env.example`):
+```bash
+cp .env.example .env
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Isi nilai kredensial Supabase proyek kamu di dalam `.env`:
+```env
+EXPO_PUBLIC_SUPABASE_URL=https://<project-id>.supabase.co
+EXPO_PUBLIC_SUPABASE_KEY=<anon-key-supabasemu>
+EXPO_PUBLIC_SUPABASE_ANON_KEY=<anon-key-supabasemu>
+```
+
+### 5. Jalankan Aplikasi
+```bash
+# Membuka Expo CLI Server
+npx expo start
+
+# Untuk membuka di browser web langsung:
+npx expo start --web
+```
+
+> **Tips**: Unduh aplikasi **Expo Go** di Play Store (Android) atau App Store (iOS) lalu scan QR code yang muncul di terminal untuk mencoba di perangkat asli.
+
+---
+
+## 📄 Lisensi
+
+Proyek ini dibuat untuk keperluan akademik dan pembelajaran. Bebas dikembangkan lebih lanjut.
